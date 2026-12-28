@@ -18,11 +18,10 @@ import {
     inverseMod,
     rsaRawBlingSign,
     prepare_sjcl_random_generator,
-    type BigPublicKey,
-    type BigSecretKey,
-    type BigKeyPair,
 } from './util.js';
-import { PrepareType, type BlindRSAParams, type BlindRSAPlatformParams } from './blindrsa.js';
+import type { BigPublicKey, BigSecretKey, BigKeyPair } from './util.js';
+import { PrepareType } from './blindrsa.js';
+import type { BlindRSAParams, BlindRSAPlatformParams } from './blindrsa.js';
 
 export type BlindOutput = { blindedMsg: Uint8Array; inv: Uint8Array };
 
@@ -133,8 +132,8 @@ export class PartiallyBlindRSA {
         let inv: Uint8Array;
         try {
             inv = i2osp(r.inverseMod(n), kLen);
-        } catch (e) {
-            throw new Error(`blinding error: ${(e as Error).toString()}`);
+        } catch (error) {
+            throw new Error(`blinding error: ${(error as Error).toString()}`);
         }
 
         // 10. pk_derived = DerivePublicKey(pk, info)
@@ -227,13 +226,13 @@ export class PartiallyBlindRSA {
 
         // 0. If len(inv) != kLen, raise "unexpected input size" and stop
         //    rInv = bytes_to_int(inv)
-        if (inv.length != kLen) {
+        if (inv.length !== kLen) {
             throw new Error('unexpected input size');
         }
         const rInv = os2ip(inv);
 
         // 1. If len(blind_sig) != kLen, raise "unexpected input size" and stop
-        if (blindSig.length != kLen) {
+        if (blindSig.length !== kLen) {
             throw new Error('unexpected input size');
         }
 
@@ -306,7 +305,7 @@ export class PartiallyBlindRSA {
         const minimumModulus = new sjcl.bn(2).power(algorithm.modulusLength - 1);
         const maximumModulus = minimumModulus.copy().doubleM();
         const MAX_NUM_TRIES = algorithm.modulusLength ** 2;
-        let validKeySize = false;
+        let validKeySize: boolean;
         let i = 0;
         do {
             const p_tmp = generateSafePrimeSync(primeBitLength);

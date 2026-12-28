@@ -80,7 +80,7 @@ export function generatePrime(bitLength: number, NUM_TRIES_PRIMALITY = 20): sjcl
     do {
         prime = sjcl.bn.random(twoToNMinusOne, SJCL_PARANOIA);
         prime = prime.addM(twoToNMinusOne).normalize();
-        if ((prime.getLimb(0) & 0x1) == 0) {
+        if ((prime.getLimb(0) & 0x1) === 0) {
             prime = prime.addM(1).normalize();
         }
         i++;
