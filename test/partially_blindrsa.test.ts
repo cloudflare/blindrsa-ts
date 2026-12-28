@@ -2,7 +2,7 @@
 // Licensed under the Apache-2.0 license found in the LICENSE file or at https://opensource.org/licenses/Apache-2.0
 
 import sjcl from '../src/sjcl/index.js';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vite-plus/test';
 
 import { i2osp, prepare_sjcl_random_generator } from '../src/util.js';
 import { PartiallyBlindRSA, RSAPBSSA, getSuiteByName } from '../src/index.js';
@@ -169,7 +169,7 @@ describe.each(vectors)('TestVector_%#', (v: Vector) => {
         const n = new sjcl.bn(v.n);
         const kLen = Math.ceil(n.bitLength() / 8);
         const r = new sjcl.bn(v.r);
-        const rBytes = i2osp(r, kLen);
+        const rBytes = i2osp(r, kLen).slice();
 
         vi.spyOn(crypto, 'getRandomValues')
             .mockReturnValueOnce(hexToUint8(v.msg_prefix)) // mock msg_prefix

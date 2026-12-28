@@ -144,14 +144,15 @@ const isValid = await suite.verify(publicKey, signature, preparedMsg); // true
 
 ### Development
 
-| Task            | NPM scripts          |
-| --------------- | -------------------- |
-| Installing      | `$ npm ci`           |
-| Building        | `$ npm run build`    |
-| Unit Tests      | `$ npm run test`     |
-| Examples        | `$ npm run examples` |
-| Code Linting    | `$ npm run lint`     |
-| Code Formatting | `$ npm run format`   |
+| Task            | NPM scripts              |
+| --------------- | ------------------------ |
+| Installing      | `$ npm ci`               |
+| Building        | `$ npm run build`        |
+| Unit Tests      | `$ npm run test`         |
+| Examples        | `$ npm run examples`     |
+| Code Linting    | `$ npm run lint`         |
+| Code Formatting | `$ npm run format`       |
+| Format Check    | `$ npm run format:check` |
 
 #### Dependencies
 
