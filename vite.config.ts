@@ -5,14 +5,32 @@ export default defineConfig({
     // The npm scripts call these tasks.
     run: {
         tasks: {
-            // `--force` writes every file, otherwise the cache only keeps the files that changed.
-            'build:lib': ['tsc -b --force', 'cp src/sjcl/index.d.ts lib/src/sjcl/index.d.ts'],
+            // `vp pack` does not report type errors.
+            'build:lib': ['vp check --no-fmt --no-lint', 'vp pack'],
             // The examples use the published JavaScript, so they need a build.
             'run:examples': {
                 command: ['tsc -p examples', 'node ./lib/examples/index.js'],
                 dependsOn: ['build:lib'],
                 cache: false,
             },
+        },
+    },
+    pack: {
+        entry: 'src/*.ts',
+        outDir: 'lib/src',
+        unbundle: true,
+        platform: 'neutral',
+        fixedExtension: false,
+        target: false,
+        sourcemap: true,
+        tsconfig: 'src/tsconfig.json',
+        // The generated sjcl files are published as they are.
+        deps: { neverBundle: [/\/sjcl\/index\.js$/] },
+        copy: [{ from: 'src/sjcl/index.{js,d.ts}', to: 'lib/src/sjcl' }],
+        // `vp pack` drops the comments at the top of the source files.
+        banner: {
+            js: `// Copyright (c) 2023-2024 Cloudflare, Inc.
+// Licensed under the Apache-2.0 license found in the LICENSE file or at https://opensource.org/licenses/Apache-2.0`,
         },
     },
     test: {
