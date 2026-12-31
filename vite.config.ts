@@ -1,5 +1,17 @@
 import cloudflare from '@cloudflare/oxlint-config/vite-plus';
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'vite-plus';
+
+// `vp pack` drops the comments of the source files. This puts each license header back.
+const licenseHeader = ({ fileName }: { fileName: string }) => {
+    const source = `src/${fileName.replace(/\.js$/, '.ts')}`;
+    if (!existsSync(source)) {
+        return undefined;
+    }
+    return {
+        js: /^(?:\/\/ (?:Copyright|Licensed) .*\n)+/.exec(readFileSync(source, 'utf8'))?.[0].trim(),
+    };
+};
 
 export default defineConfig({
     // The npm scripts call these tasks.
@@ -27,11 +39,7 @@ export default defineConfig({
         // The generated sjcl files are published as they are.
         deps: { neverBundle: [/\/sjcl\/index\.js$/] },
         copy: [{ from: 'src/sjcl/index.{js,d.ts}', to: 'lib/src/sjcl' }],
-        // `vp pack` drops the comments at the top of the source files.
-        banner: {
-            js: `// Copyright (c) 2023-2024 Cloudflare, Inc.
-// Licensed under the Apache-2.0 license found in the LICENSE file or at https://opensource.org/licenses/Apache-2.0`,
-        },
+        banner: licenseHeader,
     },
     test: {
         dir: './test',
