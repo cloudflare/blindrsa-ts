@@ -2,6 +2,19 @@ import cloudflare from '@cloudflare/oxlint-config/vite-plus';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+    // The npm scripts call these tasks.
+    run: {
+        tasks: {
+            // `--force` writes every file, otherwise the cache only keeps the files that changed.
+            'build:lib': ['tsc -b --force', 'cp src/sjcl/index.d.ts lib/src/sjcl/index.d.ts'],
+            // The examples use the published JavaScript, so they need a build.
+            'run:examples': {
+                command: ['tsc -p examples', 'node ./lib/examples/index.js'],
+                dependsOn: ['build:lib'],
+                cache: false,
+            },
+        },
+    },
     test: {
         dir: './test',
         setupFiles: ['./test/vitest.setup-file.ts'],

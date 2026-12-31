@@ -28,13 +28,13 @@
         "node": ">=24"
     },
     "scripts": {
-        "build": "tsc -b && cp src/sjcl/index.d.ts lib/src/sjcl/index.d.ts",
-        "test": "tsc -b test && vp test run",
+        "build": "vp run build:lib",
+        "test": "vp test run",
         "check": "vp check",
         "check:fix": "vp check --fix",
         "lint": "vp lint",
         "format": "vp fmt",
-        "examples": "tsc -b examples && node ./lib/examples/index.js",
+        "examples": "vp run run:examples",
         "clean": "rimraf lib coverage"
     },
     "dependencies": {
