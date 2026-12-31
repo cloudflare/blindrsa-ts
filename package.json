@@ -30,9 +30,10 @@
     "scripts": {
         "build": "tsc -b && cp src/sjcl/index.d.ts lib/src/sjcl/index.d.ts",
         "test": "tsc -b test && vp test run",
+        "check": "vp check",
+        "check:fix": "vp check --fix",
         "lint": "vp lint",
         "format": "vp fmt",
-        "format:check": "vp fmt --check",
         "bench": "tsc -b bench && node ./lib/bench/index.js",
         "examples": "tsc -b examples && node ./lib/examples/index.js",
         "clean": "rimraf lib coverage"

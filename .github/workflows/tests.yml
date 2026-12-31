@@ -30,11 +30,8 @@ jobs:
       - name: Install NPM dependencies
         run: npm ci
 
-      - name: Check lint
-        run: npm run lint
-
-      - name: Check format
-        run: npm run format:check
+      - name: Check format, lint and types
+        run: npm run check
 
       - name: Check build
         run: npm run build

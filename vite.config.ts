@@ -18,10 +18,15 @@ export default defineConfig({
     },
     lint: {
         extends: [cloudflare],
-        jsPlugins: ['eslint-plugin-security'],
         env: cloudflare.env,
+        jsPlugins: [
+            { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
+            'eslint-plugin-security',
+        ],
         ignorePatterns: [...cloudflare.ignorePatterns, 'coverage/**', 'lib/**', 'src/sjcl/**'],
         rules: {
+            'vite-plus/prefer-vite-plus-imports': 'error',
+
             // Style only.
             'typescript/array-type': 'off',
             'unicorn/numeric-separators-style': 'off',
