@@ -23,8 +23,8 @@ async function examples() {
     await partiallyBlindRSAExample(RSAPBSSA.SHA384.PSSZero.Deterministic());
 }
 
-examples().catch((e: unknown) => {
-    console.log(`Error: ${(e as Error).message}`);
-    console.log(`Stack: ${(e as Error).stack}`);
+examples().catch((error: unknown) => {
+    console.log(`Error: ${(error as Error).message}`);
+    console.log(`Stack: ${(error as Error).stack}`);
     process.exit(1);
 });

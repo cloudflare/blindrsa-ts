@@ -3,7 +3,7 @@
 
 import sjcl from '../src/sjcl/index.js';
 
-export function hexToUint8(x: string): Uint8Array {
+export function hexToUint8(x: string): Uint8Array<ArrayBuffer> {
     if (x.startsWith('0x')) {
         x = x.slice(2);
     }

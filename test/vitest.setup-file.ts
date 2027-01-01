@@ -12,7 +12,7 @@ if (typeof crypto === 'undefined') {
 // RSA-RAW is not supported by WebCrypto, so we need to mock it.
 // blindSign operation is similar for deterministic and randomized variants, and salt length is not used during this operation.
 // It matches cloudflare/workerd implementation https://github.com/cloudflare/workerd/blob/6b63c701e263a311c2a3ce64e2aeada69afc32a1/src/workerd/api/crypto-impl-asymmetric.c%2B%2B#L827-L868
-// eslint-disable-next-line @typescript-eslint/unbound-method
+// oxlint-disable-next-line @typescript-eslint/unbound-method
 const parentSign = crypto.subtle.sign;
 async function mockSign(
     algorithm: AlgorithmIdentifier | RsaPssParams | EcdsaParams,
@@ -48,7 +48,7 @@ async function mockSign(
 }
 crypto.subtle.sign = mockSign;
 
-// eslint-disable-next-line @typescript-eslint/unbound-method
+// oxlint-disable-next-line @typescript-eslint/unbound-method
 const parentImportKey = crypto.subtle.importKey;
 async function mockImportKey(
     format: KeyFormat,

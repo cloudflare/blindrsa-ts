@@ -13,13 +13,10 @@
 //
 // RFC9474: https://www.rfc-editor.org/info/rfc9474
 
-import {
-    BlindRSA,
-    PrepareType,
-    type BlindRSAParams,
-    type BlindRSAPlatformParams,
-} from './blindrsa.js';
-import { PartiallyBlindRSA, type PartiallyBlindRSAPlatformParams } from './partially_blindrsa.js';
+import { BlindRSA, PrepareType } from './blindrsa.js';
+import type { BlindRSAParams, BlindRSAPlatformParams } from './blindrsa.js';
+import { PartiallyBlindRSA } from './partially_blindrsa.js';
+import type { PartiallyBlindRSAPlatformParams } from './partially_blindrsa.js';
 
 export { BlindRSA, PartiallyBlindRSA, type BlindRSAParams, type BlindRSAPlatformParams };
 

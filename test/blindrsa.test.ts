@@ -1,7 +1,7 @@
 // Copyright (c) 2023 Cloudflare, Inc.
 // Licensed under the Apache-2.0 license found in the LICENSE file or at https://opensource.org/licenses/Apache-2.0
 
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vite-plus/test';
 
 import sjcl from '../src/sjcl/index.js';
 import { i2osp } from '../src/util.js';
@@ -123,7 +123,7 @@ describe.each(vectors)('TestVectors', (v: Vector) => {
         const kLen = Math.ceil(n.bitLength() / 8);
         const rInv = new sjcl.bn(v.inv);
         const r = rInv.inverseMod(n);
-        const rBytes = i2osp(r, kLen);
+        const rBytes = i2osp(r, kLen).slice();
 
         vi.spyOn(crypto, 'getRandomValues')
             .mockReturnValueOnce(hexToUint8(v.msg_prefix)) // mock for msg_prefix

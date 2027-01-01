@@ -129,8 +129,8 @@ export class BlindRSA {
         let inv: Uint8Array;
         try {
             inv = i2osp(r.inverseMod(n), kLen);
-        } catch (e) {
-            throw new Error(`blinding error: ${(e as Error).toString()}`);
+        } catch (error) {
+            throw new Error(`blinding error: ${(error as Error).toString()}`);
         }
 
         // 9. x = RSAVP1(pk, r)
@@ -199,13 +199,13 @@ export class BlindRSA {
 
         // 0. If len(inv) != kLen, raise "unexpected input size" and stop
         //    rInv = bytes_to_int(inv)
-        if (inv.length != kLen) {
+        if (inv.length !== kLen) {
             throw new Error('unexpected input size');
         }
         const rInv = os2ip(inv);
 
         // 1. If len(blind_sig) != kLen, raise "unexpected input size" and stop
-        if (blindSig.length != kLen) {
+        if (blindSig.length !== kLen) {
             throw new Error('unexpected input size');
         }
 

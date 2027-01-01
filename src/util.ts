@@ -70,15 +70,15 @@ export function xor(a: Uint8Array, b: Uint8Array): Uint8Array {
 
 function incCounter(c: Uint8Array): void {
     c[3]++;
-    if (c[3] != 0) {
+    if (c[3] !== 0) {
         return;
     }
     c[2]++;
-    if (c[2] != 0) {
+    if (c[2] !== 0) {
         return;
     }
     c[1]++;
-    if (c[1] != 0) {
+    if (c[1] !== 0) {
         return;
     }
     c[0]++;
